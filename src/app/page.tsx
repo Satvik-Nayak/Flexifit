@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import UserPrograms from "@/components/UserPrograms";
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
+import { voiceReady } from "@/lib/service-config";
 
 const HomePage = () => {
   return (
@@ -35,8 +36,9 @@ const HomePage = () => {
               <div className="h-px w-full bg-gradient-to-r from-primary via-secondary to-primary opacity-50"></div>
 
               <p className="text-xl text-muted-foreground max-w-xl">
-                Talk to our AI assistant and get personalized diet plans and workout routines
-                designed just for you
+                {voiceReady
+                  ? "Talk to our AI assistant and get personalized meal plans and workout routines."
+                  : "Try camera-based Yoga and Workout practice. Voice coaching and saved plans are being set up."}
               </p>
 
 
@@ -47,8 +49,8 @@ const HomePage = () => {
                   asChild
                   className="overflow-hidden bg-primary text-primary-foreground px-8 py-6 text-lg font-medium"
                 >
-                  <Link href={"/generate-program"} className="flex items-center font-mono">
-                    Build Your Program
+                  <Link href={voiceReady ? "/generate-program" : "/practice/index.html"} className="flex items-center font-mono">
+                    {voiceReady ? "Build Your Program" : "Open Yoga and Workout"}
                     <ArrowRightIcon className="ml-2 size-5" />
                   </Link>
                 </Button>
