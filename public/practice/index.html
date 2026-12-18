@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice | FlexiFit</title>
+  <link rel="stylesheet" href="./practice.css">
+  <script src="./practice.js" type="module"></script>
+</head>
+<body>
+  <header class="frame"><a href="/">Flexi<span>Fit</span></a></header>
+  <main class="frame">
+    <p class="eyebrow">FlexiFit Practice</p>
+    <h1>Move at your pace.</h1>
+    <nav aria-label="Practice tools">
+      <a href="?mode=yoga" data-mode="yoga">Yoga</a>
+      <a href="?mode=workout" data-mode="workout">Workout</a>
+    </nav>
+    <div class="layout">
+      <section aria-labelledby="mode-title">
+        <h2 id="mode-title">Yoga pose tracker</h2>
+        <p id="description"></p>
+        <label for="exercise" id="exercise-label">Pose</label>
+        <select id="exercise"></select>
+        <p id="cue"></p>
+        <button id="start" type="button">Start camera</button>
+        <button id="stop" type="button" disabled>Stop camera</button>
+        <p class="muted">Pose detection runs on this device. Camera footage stays in your browser. Counts and pose matches are estimates.</p>
+      </section>
+      <section class="monitor" aria-label="Camera preview and session results">
+        <div class="view">
+          <p id="placeholder">Camera is off</p>
+          <video autoplay playsinline muted hidden aria-label="Live camera preview"></video>
+          <canvas hidden aria-hidden="true"></canvas>
+        </div>
+        <div class="results">
+          <div><strong id="metric">0s</strong><span id="metric-label">Pose hold</span></div>
+          <p id="status" role="status">Select a pose and start the camera when ready.</p>
+        </div>
+      </section>
+    </div>
+    <p class="credit">Workout tracking adapted from the supplied <a href="https://github.com/reevald/ai-workout-assistant">AI Workout Assistant</a> project.</p>
+  </main>
+</body>
+</html>

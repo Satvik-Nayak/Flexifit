@@ -10,24 +10,30 @@ const Navbar = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/60 backdrop-blur-md border-b border-border py-3">
-      <div className="container mx-auto flex items-center justify-between">
+      <div className="container mx-auto flex items-center justify-between gap-2 px-3">
         {/* LOGO */}
         <Link href="/" className="flex items-center gap-2">
           <div className="p-1 bg-primary/10 rounded">
             <ZapIcon className="w-4 h-4 text-primary" />
           </div>
-          <span className="text-xl font-bold font-mono">
+          <span className="text-base sm:text-xl font-bold font-mono">
             Flixi<span className="text-primary">fit</span>.ai
           </span>
         </Link>
 
         {/* NAVIGATION */}
-        <nav className="flex items-center gap-5">
+        <nav className="flex items-center gap-2 sm:gap-4">
+          <a
+            href="/practice/index.html"
+            className="text-sm hover:text-primary transition-colors"
+          >
+            Practice
+          </a>
           {isSignedIn ? (
             <>
               <Link
                 href="/"
-                className="flex items-center gap-1.5 text-sm hover:text-primary transition-colors"
+                className="hidden lg:flex items-center gap-1.5 text-sm hover:text-primary transition-colors"
               >
                 <HomeIcon size={16} />
                 <span>Home</span>
@@ -51,7 +57,7 @@ const Navbar = () => {
               <Button
                 asChild
                 variant="outline"
-                className="ml-2 border-primary/50 text-primary hover:text-white hover:bg-primary/10"
+                className="hidden lg:inline-flex ml-2 border-primary/50 text-primary hover:text-white hover:bg-primary/10"
               >
                 <Link href="/generate-program">Get Started</Link>
               </Button>

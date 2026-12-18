@@ -6,6 +6,10 @@ FlexiFit is a Next.js app that uses a voice session to collect fitness preferenc
 
 The public demo uses sample data. It does not collect health information or open a voice session.
 
+## Yoga and Workout
+
+The Practice link opens the camera tools at `/practice/index.html`. Yoga uses the supplied pose classifier to estimate hold times. Workout adapts the supplied [AI Workout Assistant](https://github.com/reevald/ai-workout-assistant) project for browser-based squat and push-up counting. Both tools require HTTPS (or localhost) and load TensorFlow.js and MoveNet on demand. Camera footage stays on the device. Practice results are session-only.
+
 ## Run locally
 
 1. Install the locked dependencies with `npm ci`.

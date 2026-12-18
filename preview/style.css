@@ -26,6 +26,7 @@ h1 { font-size: clamp(3rem, 8.5vw, 7rem); }
 h2 { font-size: clamp(2.3rem, 4.2vw, 4rem); }
 .intro > p:not(.kicker), .notice { color: var(--muted); line-height: 1.6; max-width: 36ch; }
 .cta { display: inline-block; margin-top: 1rem; padding: .75rem 1rem; background: var(--accent); color: #111b0c; font-weight: 700; text-decoration: none; border-radius: 2px; }
+.practice-link { display: inline-block; margin: 1rem .3rem; font-weight: 650; text-underline-offset: .2em; }
 .sample { border-top: 1px solid var(--line); display: grid; grid-template-columns: .85fr 1.15fr; gap: 2rem; padding-block: clamp(3rem, 8vw, 6rem); }
 .plan { background: #151e18; border: 1px solid var(--line); border-radius: 2px; padding: 1.25rem; }
 .controls { display: flex; flex-wrap: wrap; gap: .5rem; }
