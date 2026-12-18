@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the FlexiFit fitness planning project and a sample plan.">
+<title>FlexiFit | Fitness Planning Demo</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+<header class="bar frame">
+  <a class="logo" href="/">Flexi<span>Fit</span></a>
+  <a class="source" href="https://github.com/Satvik-Nayak/Flexifit">GitHub source ↗</a>
+</header>
+<main class="frame">
+  <section class="hero" aria-labelledby="title">
+    <div class="intro">
+      <p class="kicker">Fitness planning demo</p>
+      <h1 id="title">Build a routine<br>that <em>fits.</em></h1>
+      <p>FlexiFit brings workouts and meal planning together. Explore how a weekly plan is organized.</p>
+      <a class="cta" href="#sample">Explore a sample plan ↓</a>
+    </div>
+    <img src="/hero-ai3.png" alt="" width="600" height="600" fetchpriority="high">
+  </section>
+  <section class="sample" id="sample" aria-labelledby="sample-heading">
+    <div>
+      <p class="kicker">Plan preview</p>
+      <h2 id="sample-heading">A week at a glance</h2>
+      <p class="notice">This demo uses sample content. Sign-in, voice coaching and saved plans are pending production setup.</p>
+    </div>
+    <div class="plan">
+      <div class="controls" aria-label="Plan view">
+        <button data-view="training" aria-pressed="true">Training log</button>
+        <button data-view="meals" aria-pressed="false">Meal planner</button>
+      </div>
+      <div id="plan-content" aria-live="polite">
+        <dl>
+          <div><dt>Monday</dt><dd>Strength session</dd></div>
+          <div><dt>Wednesday</dt><dd>Mobility session</dd></div>
+          <div><dt>Friday</dt><dd>Strength session</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="bar frame"><span>FlexiFit</span><a href="https://github.com/Satvik-Nayak/Flexifit">Project by Satvik Nayak</a></footer>
+</html>
