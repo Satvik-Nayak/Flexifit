@@ -25,19 +25,22 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
+  getLocalPlans,
   getWorkoutScores,
   getYogaBestScores,
   getYogaHistory,
   type WorkoutScoreEntry,
   type YogaSessionEntry,
 } from "@/lib/storage";
+import type { LocalPlanRecord } from "@/lib/plan-generator";
 import { YOGA_POSES } from "@/lib/yoga-data";
 
 const ProfilePage = () => {
   const { user } = useUser();
   const userId = user?.id;
 
-  const allPlans = useQuery(api.plans.getUserPlans, userId ? { userId } : "skip");
+  const convexPlans = useQuery(api.plans.getUserPlans, userId ? { userId } : "skip");
+  const [localPlans, setLocalPlans] = useState<LocalPlanRecord[]>([]);
   const [selectedPlanId, setSelectedPlanId] = useState<null | string>(null);
   const [workoutScores, setWorkoutScores] = useState<WorkoutScoreEntry[]>([]);
   const [yogaBest, setYogaBest] = useState<Record<string, number>>({});
@@ -47,7 +50,10 @@ const ProfilePage = () => {
     setWorkoutScores(getWorkoutScores());
     setYogaBest(getYogaBestScores());
     setYogaHistory(getYogaHistory());
-  }, []);
+    setLocalPlans(getLocalPlans(userId));
+  }, [userId]);
+
+  const allPlans = [...(convexPlans ?? []), ...localPlans];
 
   const activePlan = allPlans?.find((plan) => plan.isActive);
   const currentPlan = selectedPlanId

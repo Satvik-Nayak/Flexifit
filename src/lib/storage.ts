@@ -22,10 +22,13 @@ export interface YogaSessionEntry {
   date: string;
 }
 
+import type { LocalPlanRecord } from "./plan-generator";
+
 const WORKOUT_SCORES_KEY = "DBWOScore";
 const WORKOUT_SETTINGS_KEY = "DBWOSettings";
 const YOGA_BEST_KEY = "FlexitYogaBest";
 const YOGA_HISTORY_KEY = "FlexitYogaHistory";
+const LOCAL_PLANS_KEY = "FlexitLocalPlans";
 
 export const DEFAULT_WORKOUT_SETTINGS: WorkoutSettings = {
   currWorkout: "push-up",
@@ -155,4 +158,41 @@ export function saveYogaSession(pose: string, holdSeconds: number): YogaSessionE
     }
   }
   return next;
+}
+
+export function getLocalPlans(userId?: string): LocalPlanRecord[] {
+  if (!canUseStorage()) return [];
+  try {
+    const raw = window.localStorage.getItem(LOCAL_PLANS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return userId ? parsed.filter((p: LocalPlanRecord) => p.userId === userId) : parsed;
+  } catch {
+    return [];
+  }
+}
+
+export function saveLocalPlan(
+  plan: Omit<LocalPlanRecord, "_id" | "isActive" | "source">
+): LocalPlanRecord {
+  const existing = getLocalPlans();
+  const updated = existing.map((p) =>
+    p.userId === plan.userId ? { ...p, isActive: false } : p
+  );
+  const created: LocalPlanRecord = {
+    _id: `local-${Date.now()}`,
+    ...plan,
+    isActive: true,
+    source: "local",
+  };
+  const next = [created, ...updated].slice(0, 20);
+  if (canUseStorage()) {
+    try {
+      window.localStorage.setItem(LOCAL_PLANS_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  }
+  return created;
 }
