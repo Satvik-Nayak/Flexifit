@@ -1,8 +1,16 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 
-const isProtectedRoute = createRouteMatcher(["/generate-program(.*)", "/profile(.*)"]);
+const isProtectedRoute = createRouteMatcher([
+  "/workout(.*)",
+  "/yoga(.*)",
+  "/generate-program(.*)",
+  "/profile(.*)",
+]);
+
 const isClerkRoute = createRouteMatcher([
+  "/workout(.*)",
+  "/yoga(.*)",
   "/generate-program(.*)",
   "/profile(.*)",
   "/sign-in(.*)",

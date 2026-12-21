@@ -15,8 +15,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-- **`/workout`** and **`/yoga`** run 100% locally in the browser using TensorFlow.js (no login or API keys required).
-- **`/generate-program`** and **`/profile`** use Clerk, Vapi, and Convex (configured via `.env.local`; see `.env.example` for required keys).
+- **`/workout`**, **`/yoga`**, **`/generate-program`**, and **`/profile`** require Clerk sign-in (configured via `.env.local`; see `.env.example` for required keys).
+- After login, `/workout` and `/yoga` run TensorFlow.js inference locally in the browser; `/generate-program` and `/profile` connect to Vapi and Convex.
 
 ## Build & Production
 

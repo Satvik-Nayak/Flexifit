@@ -22,8 +22,8 @@ const HAS_CLERK_AND_CONVEX = Boolean(
 
 const NAV_LINKS = [
   { href: "/", label: "Home", icon: HomeIcon, authOnly: false },
-  { href: "/workout", label: "Workout AI", icon: ActivityIcon, authOnly: false },
-  { href: "/yoga", label: "Yoga AI", icon: SparklesIcon, authOnly: false },
+  { href: "/workout", label: "Workout AI", icon: ActivityIcon, authOnly: true },
+  { href: "/yoga", label: "Yoga AI", icon: SparklesIcon, authOnly: true },
   { href: "/generate-program", label: "Generate", icon: DumbbellIcon, authOnly: true },
   { href: "/profile", label: "Profile", icon: UserIcon, authOnly: true },
 ];
